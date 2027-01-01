@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "NEXCAL Scientific Calculator",
   "short_name": "NEXCAL",
   "description": "Next Generation Scientific Calculator",
@@ -7,5 +8,13 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#030906",
-  "theme_color": "#06100a"
+  "theme_color": "#030906",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
