@@ -1,9 +1,10 @@
-const CACHE_NAME = "nexcal-v6";
+const CACHE_NAME = "nexcal-v7";
 
 const FILES = [
   "./",
-  "./index.html",
   "./manifest.json",
+  "./nexcal-192.png",
+  "./nexcal-512.png",
   "./icon.svg"
 ];
 
