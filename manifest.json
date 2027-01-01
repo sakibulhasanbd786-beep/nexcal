@@ -1,0 +1,11 @@
+{
+  "name": "NEXCAL Scientific Calculator",
+  "short_name": "NEXCAL",
+  "description": "Next Generation Scientific Calculator",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030906",
+  "theme_color": "#06100a"
+}
