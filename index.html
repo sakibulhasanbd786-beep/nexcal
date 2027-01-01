@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06100a">
+<title>NEXCAL - Scientific Calculator</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#030906;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ padding:16px;
+ background-image:
+ radial-gradient(ellipse at 50% 5%,#07532b88,transparent 45%),
+ radial-gradient(ellipse at 50% 100%,#06391e66,transparent 45%),
+ repeating-linear-gradient(135deg,transparent 0 35px,#0a32151a 36px 37px);
+}
+
+.app{max-width:440px;margin:auto}
+
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:14px 3px 22px;
+}
+
+.brand{
+ color:#39ff88;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:3px;
+ text-shadow:0 0 18px #39ff8870;
+}
+
+.sub{
+ color:#a0b5a7;
+ font-size:9px;
+ letter-spacing:3px;
+ margin-top:5px;
+}
+
+.settings{
+ width:44px;height:44px;
+ border-radius:14px;
+ background:#10251a;
+ border:1px solid #39ff8870;
+ color:#39ff88;
+ font-size:20px;
+}
+
+.tagline{
+ text-align:center;
+ color:#39ff88;
+ font-size:10px;
+ letter-spacing:3px;
+ margin:0 0 20px;
+}
+
+.status{
+ color:#39ff88;
+ font-size:11px;
+ letter-spacing:2px;
+ margin-bottom:12px;
+}
+
+.display{
+ background:linear-gradient(145deg,#10271a,#07110b);
+ border:1px solid #39ff88;
+ border-radius:22px;
+ padding:22px 17px;
+ min-height:165px;
+ text-align:right;
+ box-shadow:0 0 22px #39ff8820,inset 0 0 25px #39ff8809;
+}
+
+.display-label{
+ text-align:left;
+ color:#92aa9a;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+#expression{
+ color:#d8e7dc;
+ font-size:23px;
+ min-height:40px;
+ margin-top:22px;
+ overflow-wrap:anywhere;
+}
+
+#result{
+ color:#39ff88;
+ font-size:35px;
+ font-weight:bold;
+ margin-top:8px;
+ overflow-wrap:anywhere;
+}
+
+.toolbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin:16px 0;
+}
+
+.mode,.history-btn{
+ background:#10251a;
+ color:#39ff88;
+ border:1px solid #28643e;
+ border-radius:12px;
+ padding:10px 14px;
+ font-size:12px;
+}
+
+.keys{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:9px;
+}
+
+.keys button{
+ height:59px;
+ border-radius:15px;
+ border:1px solid #34513b;
+ background:linear-gradient(145deg,#18231b,#0c130e);
+ color:white;
+ font-size:20px;
+ font-weight:bold;
+ box-shadow:0 4px 8px #0007;
+}
+
+.keys button:active{
+ transform:scale(.94);
+ background:#245c37;
+}
+
+.keys .science{
+ color:#39ff88;
+ background:linear-gradient(145deg,#10271a,#09140d);
+ border-color:#237d43;
+ font-size:16px;
+}
+
+.keys .operator{
+ color:#39ff88;
+ background:#102b19;
+ border-color:#39ff8870;
+ font-size:25px;
+}
+
+.keys .clear{
+ color:#ff6674;
+ background:#291014;
+ border-color:#a52b38;
+}
+
+.keys .equal{
+ color:#041008;
+ background:linear-gradient(135deg,#5aff9a,#05d85c);
+ border:0;
+ font-size:27px;
+ box-shadow:0 0 18px #39ff8840;
+}
+
+.history{
+ display:none;
+ background:#0b1710;
+ border:1px solid #287e45;
+ border-radius:17px;
+ padding:15px;
+ margin-top:17px;
+ max-height:220px;
+ overflow-y:auto;
+}
+
+.history-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:10px;
+}
+
+.history h3{
+ color:#39ff88;
+ font-size:13px;
+ letter-spacing:1px;
+}
+
+.history-head button{
+ background:transparent;
+ border:0;
+ color:#ff8585;
+ font-size:11px;
+}
+
+.history-item{
+ padding:11px 3px;
+ border-bottom:1px solid #25402c;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+
+.footer{
+ text-align:center;
+ padding:27px 0 12px;
+ color:#8ca294;
+ font-size:10px;
+ letter-spacing:3px;
+}
+
+.footer b{color:#39ff88}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="header">
+ <div>
+  <div class="brand">NEXCAL.</div>
+  <div class="sub">SCIENTIFIC CALCULATOR</div>
+ </div>
+ <button class="settings" onclick="showInfo()">⚙</button>
+</header>
+
+<div class="tagline">NEXT GENERATION CALCULATION</div>
+
+<div class="status">● SYSTEM READY</div>
+
+<section class="display">
+ <div class="display-label">CALCULATION DISPLAY</div>
+ <div id="expression">0</div>
+ <div id="result">0</div>
+</section>
+
+<div class="toolbar">
+ <button class="mode" id="mode" onclick="toggleMode()">DEG ▼</button>
+ <span style="color:#789481;font-size:10px;letter-spacing:2px">
+ SCIENTIFIC MODE
+ </span>
+ <button class="history-btn" onclick="toggleHistory()">◷ History</button>
+</div>
+
+<div class="keys">
+
+<button class="science" onclick="add('sin(')">sin</button>
+<button class="science" onclick="add('cos(')">cos</button>
+<button class="science" onclick="add('tan(')">tan</button>
+<button class="science" onclick="add('π')">π</button>
+
+<button class="science" onclick="add('sqrt(')">√</button>
+<button class="science" onclick="add('^2')">x²</button>
+<button class="science" onclick="add('^')">xʸ</button>
+<button class="operator" onclick="add('/')">÷</button>
+
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button class="operator" onclick="add('*')">×</button>
+
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button class="operator" onclick="add('-')">−</button>
+
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button class="operator" onclick="add('+')">+</button>
+
+<button class="clear" onclick="clearAll()">AC</button>
+<button class="clear" onclick="deleteLast()">⌫</button>
+<button onclick="add('0')">0</button>
+<button class="equal" onclick="calculate()">=</button>
+
+<button class="science" onclick="add('log(')">log</button>
+<button class="science" onclick="add('ln(')">ln</button>
+<button class="science" onclick="add('e')">e</button>
+<button class="science" onclick="add('(')">(</button>
+
+<button class="science" onclick="add(')')">)</button>
+<button class="science" onclick="add('%')">%</button>
+<button class="science" onclick="add('!')">n!</button>
+<button class="science" onclick="toggleHistory()">HIST</button>
+
+</div>
+
+<section class="history" id="historyBox">
+ <div class="history-head">
+  <h3>◷ CALCULATION HISTORY</h3>
+  <button onclick="clearHistory()">CLEAR ALL</button>
+ </div>
+ <div id="historyList">No history yet.</div>
+</section>
+
+<footer class="footer">
+ POWERED BY <b>NEXCAL</b>
+ <div style="margin-top:9px;color:#617d69">
+ CALCULATE • EXPLORE • ACHIEVE
+ </div>
+</footer>
+
+</div>
+
+<script>
+let expression="";
+let history=[];
+let isDegree=true;
+
+const $=id=>document.getElementById(id);
+
+function update(){
+ $("expression").textContent=expression||"0";
+}
+
+function add(v){
+ expression+=v;
+ update();
+}
+
+function clearAll(){
+ expression="";
+ update();
+ $("result").textContent="0";
+}
+
+function deleteLast(){
+ expression=expression.slice(0,-1);
+ update();
+}
+
+function toggleMode(){
+ isDegree=!isDegree;
+ $("mode").textContent=isDegree?"DEG ▼":"RAD ▼";
+}
+
+function toggleHistory(){
+ let box=$("historyBox");
+ box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function clearHistory(){
+ history=[];
+ renderHistory();
+}
+
+function renderHistory(){
+ $("historyList").replaceChildren();
+ if(!history.length){
+  $("historyList").textContent="No history yet.";
+  return;
+ }
+ history.forEach(item=>{
+  let div=document.createElement("div");
+  div.className="history-item";
+  div.textContent=item;
+  $("historyList").appendChild(div);
+ });
+}
+
+function showInfo(){
+ alert("NEXCAL Scientific Calculator\nVersion 5.0\nNext Generation Calculation");
+}
+
+/* SCIENTIFIC EXPRESSION PARSER */
+
+function tokenize(s){
+ let tokens=[];
+ let i=0;
+
+ while(i<s.length){
+  let c=s[i];
+
+  if(/\s/.test(c)){i++;continue;}
+
+  if(/[0-9.]/.test(c)){
+   let start=i;
+   while(i<s.length&&/[0-9.]/.test(s[i]))i++;
+   let raw=s.slice(start,i);
+   if(!/^(?:\d+\.?\d*|\.\d+)$/.test(raw))throw Error();
+   tokens.push({type:"num",value:Number(raw)});
+   continue;
+  }
+
+  if(/[a-z]/i.test(c)){
+   let start=i;
+   while(i<s.length&&/[a-z]/i.test(s[i]))i++;
+   tokens.push({type:"name",value:s.slice(start,i)});
+   continue;
+  }
+
+  if(c==="π"){
+   tokens.push({type:"name",value:"pi"});
+   i++;continue;
+  }
+
+  if("+-*/^()%!".includes(c)){
+   tokens.push({type:"op",value:c});
+   i++;continue;
+  }
+
+  throw Error();
+ }
+ return tokens;
+}
+
+function evaluate(input){
+ let t=tokenize(input);
+ let p=0;
+
+ function peek(){return t[p]?.value;}
+
+ function eat(v){
+  if(peek()===v){p++;return true;}
+  return false;
+ }
+
+ function primary(){
+  if(eat("+"))return primary();
+  if(eat("-"))return -primary();
+
+  if(eat("(")){
+   let v=addExpr();
+   if(!eat(")"))throw Error();
+   return v;
+  }
+
+  let token=t[p++];
+  if(!token)throw Error();
+
+  if(token.type==="num")return token.value;
+
+  if(token.type==="name"){
+   let name=token.value;
+
+   if(name==="pi")return Math.PI;
+   if(name==="e")return Math.E;
+
+   if(["sin","cos","tan","sqrt","log","ln"].includes(name)){
+    if(!eat("("))throw Error();
+    let v=addExpr();
+    if(!eat(")"))throw Error();
+
+    if(name==="sqrt")return Math.sqrt(v);
+    if(name==="log")return Math.log10(v);
+    if(name==="ln")return Math.log(v);
+
+    let angle=isDegree?v*Math.PI/180:v;
+
+    if(name==="sin")return Math.sin(angle);
+    if(name==="cos")return Math.cos(angle);
+    return Math.tan(angle);
+   }
+  }
+
+  throw Error();
+ }
+
+ function power(){
+  let v=primary();
+  if(eat("^"))v=Math.pow(v,power());
+  return v;
+ }
+
+ function postfix(){
+  let v=power();
+  while(true){
+   if(eat("!")){
+    if(!Number.isInteger(v)||v<0||v>170)throw Error();
+    let f=1;
+    for(let i=2;i<=v;i++)f*=i;
+    v=f;
+   }else if(eat("%")){
+    v/=100;
+   }else break;
+  }
+  return v;
+ }
+
+ function multiply(){
+  let v=postfix();
+  while(true){
+   if(eat("*"))v*=postfix();
+   else if(eat("/"))v/=postfix();
+   else break;
+  }
+  return v;
+ }
+
+ function addExpr(){
+  let v=multiply();
+  while(true){
+   if(eat("+"))v+=multiply();
+   else if(eat("-"))v-=multiply();
+   else break;
+  }
+  return v;
+ }
+
+ let answer=addExpr();
+
+ if(p!==t.length||!Number.isFinite(answer))throw Error();
+
+ return answer;
+}
+
+function calculate(){
+ try{
+  if(!expression)return;
+
+  let answer=evaluate(expression);
+  let formatted=Number(answer.toPrecision(12)).toString();
+
+  $("result").textContent=formatted;
+
+  history.unshift(expression+" = "+formatted);
+  if(history.length>30)history.pop();
+  renderHistory();
+
+ }catch(err){
+  $("result").textContent="Error";
+ }
+}
+
+document.addEventListener("keydown",e=>{
+ if(/^[0-9.+\-*/()]$/.test(e.key))add(e.key);
+ if(e.key==="Enter")calculate();
+ if(e.key==="Backspace")deleteLast();
+ if(e.key==="Escape")clearAll();
+});
+</script>
+
+</body>
+</html>
