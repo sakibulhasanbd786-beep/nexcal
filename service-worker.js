@@ -1,18 +1,16 @@
-const CACHE_NAME = "nexcal-v1";
+const CACHE_NAME = "nexcal-v6";
 
-const FILES_TO_CACHE = [
+const FILES = [
   "./",
   "./index.html",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon.svg"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache =>
-      cache.addAll(FILES_TO_CACHE)
-    )
+    caches.open(CACHE_NAME).then(cache => cache.addAll(FILES))
   );
-
   self.skipWaiting();
 });
 
@@ -26,7 +24,6 @@ self.addEventListener("activate", event => {
       )
     )
   );
-
   self.clients.claim();
 });
 
